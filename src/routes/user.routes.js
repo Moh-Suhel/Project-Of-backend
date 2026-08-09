@@ -16,6 +16,13 @@ router.route("/register").post(
             maxCount: 1
         }
     ]),
+
+    //  (req, res, next) => {
+    //     console.log("========== AFTER MULTER ==========");
+    //     console.log("BODY:", req.body);
+    //     console.log("FILES:", req.files);
+    //     next();
+    // },
     registerUser
 )
 

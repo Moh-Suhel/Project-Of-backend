@@ -12,7 +12,7 @@ cloudinary.config({
  
     const uploadOnCloudinary = async (localFilePath) =>  {
         try {
-             if (! localfilePath) return null
+             if (! localFilePath) return null
              // upload the file on cloudinary
              const responce = await cloudinary.uploader.upload
              (localFilePath, {
@@ -23,10 +23,11 @@ cloudinary.config({
                 responce.url
              );
              return responce;
-        } catch (error) {
-               fs.unlinkSync(localFilePath) // remove the locally saved  temporary file as the upload operation got failed
-               return null;
-        }
+        } 
+         catch (error) {
+        fs.unlinkSync(localFilePath) // remove the locally saved temporary file as the upload operation got failed
+        return null;
+    }
     }
 
     export {uploadOnCloudinary}
