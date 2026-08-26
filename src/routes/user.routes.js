@@ -1,6 +1,7 @@
 import { Router } from "express";
-import { registerUser } from "../controllers/user.controller.js";
+import {  loginUser, registerUser } from "../controllers/user.controller.js";
 import { upload } from "../middlewares/multer.middlewares.js"
+import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = Router()
 router.route("/register").post(
@@ -16,15 +17,9 @@ router.route("/register").post(
             maxCount: 1
         }
     ]),
-
-    //  (req, res, next) => {
-    //     console.log("========== AFTER MULTER ==========");
-    //     console.log("BODY:", req.body);
-    //     console.log("FILES:", req.files);
-    //     next();
-    // },
-    registerUser
+registerUser
 )
+router.route("/login").post(loginUser) 
 
 
 

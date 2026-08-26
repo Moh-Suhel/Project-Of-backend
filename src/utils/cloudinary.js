@@ -19,9 +19,10 @@ cloudinary.config({
                 resource_type: "auto"
              })
              //file has been uploaded successfully
-             console.log("file is uploaded on cloudinary",
-                responce.url
-             );
+            //  console.log("file is uploaded on cloudinary",
+            //     responce.url
+            //  );
+            fs.unlinkSync(localFilePath)
              return responce;
         } 
          catch (error) {
